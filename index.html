@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Массаж — прайс-лист</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#efe7de;--card:#f7f1ea;--ink:#3a2826;--muted:#7d6560;--accent:#a65f4d;--line:#ddd0c4;--onaccent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f1e;--card:#342726;--ink:#f0e6dc;--muted:#b5a099;--accent:#d08a73;--line:#4a3a37;--onaccent:#2a1f1e}}
+:root[data-theme="dark"]{--bg:#2a1f1e;--card:#342726;--ink:#f0e6dc;--muted:#b5a099;--accent:#d08a73;--line:#4a3a37;--onaccent:#2a1f1e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:40px 20px 56px}
+header{text-align:center;margin-bottom:36px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6rem;font-weight:600;margin:0;letter-spacing:.02em}
+.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.rule{width:48px;height:2px;background:var(--accent);margin:18px auto 0;border:0}
+section{margin-bottom:32px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;color:var(--accent);font-size:1.5rem;font-weight:600;margin:0 0 12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.name{font-weight:500}
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:600;white-space:nowrap}
+.meta{color:var(--muted);font-size:.85rem;margin-top:2px}
+.desc{font-size:.9rem;margin:8px 0 0;color:var(--ink);opacity:.85}
+.opt{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.opt:first-of-type{margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.cta a{background:var(--accent);color:var(--onaccent);text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:500}
+.cta a.alt{background:transparent !important;color:var(--accent);border:1px solid var(--accent)}
+.pass{border:1px solid var(--accent);border-radius:14px;padding:18px;text-align:center}.pass h2{margin-bottom:6px}.pass p{margin:4px 0}.pass .big{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Массаж</h1>
+<p class="sub">Прайс-лист · Кривой Рог</p>
+<hr class="rule">
+</header>
+<div id="menu"></div>
+<section class="pass">
+<h2>Абонемент</h2>
+<p class="big">5 сеансов — скидка 10%</p>
+<p class="meta">Например, классический массаж 60 мин: 2 250 грн вместо 2 500 грн</p>
+</section>
+<div class="cta" id="cta"></div>
+<footer><div>Кривой Рог, ул. Синеводская, 3 · запись по предварительной договорённости</div><div>Продолжительность и цены указаны за один сеанс</div></footer>
+</main>
+<script>
+// Контакты: впишите ссылки, и кнопки появятся сами
+const CONTACT = { telegram: "https://t.me/Vell_Erie", phone: "+380680421359" };
+
+const MENU = [
+  { title: "Классический и расслабляющий", items: [
+    { name: "Классический массаж", note: "всё тело",
+      desc: "Снимает усталость и общее напряжение, возвращает лёгкость в теле.",
+      options: [{ time: "60 мин", price: 500 }, { time: "90 мин", price: 700 }] },
+    { name: "Массаж спины и поясницы", time: "30 мин", price: 300,
+      desc: "Помогает после долгой сидячей работы, расслабляет зажатые мышцы." }
+  ]},
+  { title: "Спорт и восстановление", items: [
+    { name: "Спортивный массаж", note: "всё тело", time: "60 мин", price: 600,
+      desc: "Восстановление мышц после нагрузок, подготовка к тренировкам." },
+    { name: "Спортивный массаж", note: "спина", time: "30 мин", price: 400,
+      desc: "Глубокая проработка мышц спины после тренировок." }
+  ]},
+  { title: "Коррекция тела", items: [
+    { name: "Антицеллюлитный массаж", note: "бедра, ягодицы, живот, руки (верх)", time: "45 мин", price: 450,
+      desc: "Улучшает тонус и внешний вид кожи в проблемных зонах." },
+    { name: "Лимфодренажный массаж", time: "45 мин", price: 400,
+      desc: "Мягкая работа с тканями: лёгкость в теле, меньше отёчности." }
+  ]},
+  { title: "Лицо и голова", items: [
+    { name: "Омолаживающий массаж лица", time: "40 мин", price: 500,
+      desc: "Подтягивает овал, снимает напряжение мимических мышц." },
+    { name: "Массаж лица + голова", time: "60 мин", price: 600,
+      desc: "Омолаживающий массаж лица в сочетании с расслабляющим массажем головы." }
+  ]}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("menu").innerHTML = MENU.map(g => `
+  <section>
+    <h2>${esc(g.title)}</h2>
+    ${g.items.map(i => `
+      <div class="item">
+        <div class="row">
+          <div>
+            <div class="name">${esc(i.name)}</div>
+            ${i.note ? `<div class="meta">${esc(i.note)}</div>` : ""}
+            ${i.time ? `<div class="meta">${esc(i.time)}</div>` : ""}
+          </div>
+          ${i.price ? `<div class="price">${i.price} грн</div>` : ""}
+        </div>
+        <p class="desc">${esc(i.desc)}</p>
+        ${(i.options || []).map(o => `
+          <div class="opt"><span>${esc(o.time)}</span><span class="price">${o.price} грн</span></div>`).join("")}
+      </div>`).join("")}
+  </section>`).join("");
+
+const cta = document.getElementById("cta");
+if (CONTACT.telegram) cta.innerHTML += `<a href="${esc(CONTACT.telegram)}" target="_blank" rel="noopener">Записаться в Telegram</a>`;
+if (CONTACT.phone) cta.innerHTML += `<a class="alt" href="tel:${esc(CONTACT.phone)}">Позвонить: ${esc(CONTACT.phone)}</a>`;
+</script>
+</body>
+</html>
